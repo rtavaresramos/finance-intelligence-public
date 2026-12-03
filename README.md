@@ -40,6 +40,14 @@ The finance assistant is optional. Configure a provider with the variables docum
 
 Download either HTML file and open it in a browser to explore the interactive diagram.
 
+### Feature map preview
+
+![Feature map](docs/diagrams/feature-map.svg)
+
+### State map preview
+
+![State map](docs/diagrams/state-map.svg)
+
 ## Development checks
 
 Run the demo fixture tests with Node.js 24:

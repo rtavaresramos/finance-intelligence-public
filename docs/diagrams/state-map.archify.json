@@ -1,0 +1,66 @@
+{
+  "schema_version": 3,
+  "diagram_type": "lifecycle",
+  "meta": {
+    "title": "Assistant proposal state map",
+    "output": "docs/diagrams/state-map.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/rtavaresramos/finance-intelligence-public.git",
+      "revision": "d9c2d5eb06fd61f6217addb508bdd6b1a0cb43a4"
+    }
+  },
+  "mainPath": [
+    "pending",
+    "confirmed"
+  ],
+  "states": [
+    {
+      "id": "pending",
+      "type": "start",
+      "label": "Pending",
+      "sublabel": "Awaiting user review",
+      "sources": [
+        {
+          "path": "app/assistant.py"
+        }
+      ]
+    },
+    {
+      "id": "confirmed",
+      "type": "success",
+      "label": "Confirmed",
+      "sublabel": "Record saved",
+      "sources": [
+        {
+          "path": "app/assistant.py"
+        }
+      ]
+    },
+    {
+      "id": "cancelled",
+      "type": "neutral",
+      "label": "Cancelled",
+      "sublabel": "Proposal closed",
+      "sources": [
+        {
+          "path": "app/assistant.py"
+        }
+      ]
+    }
+  ],
+  "transitions": [
+    {
+      "id": "pending-confirmed",
+      "from": "pending",
+      "to": "confirmed",
+      "label": "Confirm and save"
+    },
+    {
+      "id": "pending-cancelled",
+      "from": "pending",
+      "to": "cancelled",
+      "label": "Cancel proposal"
+    }
+  ]
+}

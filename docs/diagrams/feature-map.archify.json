@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "diagram_type": "tree",
+  "meta": {
+    "title": "Finance Intelligence feature map",
+    "output": "docs/diagrams/feature-map.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/rtavaresramos/finance-intelligence-public.git",
+      "revision": "d9c2d5eb06fd61f6217addb508bdd6b1a0cb43a4"
+    }
+  },
+  "nodes": [
+    {
+      "id": "app",
+      "label": "Finance Intelligence",
+      "sublabel": "Application capabilities",
+      "sources": [
+        {
+          "path": "README.md"
+        }
+      ]
+    },
+    {
+      "id": "area_0",
+      "label": "Money",
+      "sublabel": "Accounts and transactions",
+      "parent": "app",
+      "sources": [
+        {
+          "path": "app/finance.py"
+        }
+      ]
+    },
+    {
+      "id": "feature_0_0",
+      "label": "Income and expenses",
+      "parent": "area_0",
+      "sources": [
+        {
+          "path": "README.md"
+        }
+      ]
+    },
+    {
+      "id": "feature_0_1",
+      "label": "Account transfers",
+      "parent": "area_0",
+      "sources": [
+        {
+          "path": "README.md"
+        }
+      ]
+    },
+    {
+      "id": "area_1",
+      "label": "Planning",
+      "sublabel": "Budgets and cash flow",
+      "parent": "app",
+      "sources": [
+        {
+          "path": "app/web/index.html"
+        }
+      ]
+    },
+    {
+      "id": "feature_1_0",
+      "label": "Category budgets",
+      "parent": "area_1",
+      "sources": [
+        {
+          "path": "README.md"
+        }
+      ]
+    },
+    {
+      "id": "feature_1_1",
+      "label": "Financial calendar",
+      "parent": "area_1",
+      "sources": [
+        {
+          "path": "README.md"
+        }
+      ]
+    },
+    {
+      "id": "area_2",
+      "label": "Credit and assets",
+      "sublabel": "Commitments and balances",
+      "parent": "app",
+      "sources": [
+        {
+          "path": "app/web/index.html"
+        }
+      ]
+    },
+    {
+      "id": "feature_2_0",
+      "label": "Card statements",
+      "parent": "area_2",
+      "sources": [
+        {
+          "path": "README.md"
+        }
+      ]
+    },
+    {
+      "id": "feature_2_1",
+      "label": "Property commitments",
+      "parent": "area_2",
+      "sources": [
+        {
+          "path": "README.md"
+        }
+      ]
+    },
+    {
+      "id": "area_3",
+      "label": "Assistant and demo",
+      "sublabel": "Guided and sample workflows",
+      "parent": "app",
+      "sources": [
+        {
+          "path": "app/web/index.html"
+        }
+      ]
+    },
+    {
+      "id": "feature_3_0",
+      "label": "Review proposed changes",
+      "parent": "area_3",
+      "sources": [
+        {
+          "path": "README.md"
+        }
+      ]
+    },
+    {
+      "id": "feature_3_1",
+      "label": "Read-only demo",
+      "parent": "area_3",
+      "sources": [
+        {
+          "path": "README.md"
+        }
+      ]
+    }
+  ]
+}
