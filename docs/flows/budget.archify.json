@@ -1,0 +1,82 @@
+{
+  "schema_version": 3,
+  "diagram_type": "lifecycle",
+  "meta": {
+    "title": "Set a category budget",
+    "output": "docs/flows/budget.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/rtavaresramos/finance-intelligence-public.git",
+      "revision": "50bd2d2ebd4882c71b88fcb2ffbf25d4aeef6928"
+    }
+  },
+  "mainPath": [
+    "draft",
+    "review",
+    "saved"
+  ],
+  "states": [
+    {
+      "id": "draft",
+      "type": "start",
+      "label": "Edit budget rule",
+      "sublabel": "Select category and set limit",
+      "sources": [
+        {
+          "path": "app/budget_limits.py"
+        },
+        {
+          "path": "app/web/demo.js"
+        }
+      ]
+    },
+    {
+      "id": "review",
+      "type": "decision",
+      "label": "Validate",
+      "sublabel": "Check category and effective month",
+      "sources": [
+        {
+          "path": "app/budget_limits.py"
+        },
+        {
+          "path": "app/web/demo.js"
+        }
+      ]
+    },
+    {
+      "id": "saved",
+      "type": "success",
+      "label": "Rule saved",
+      "sublabel": "Compare actuals with the limit",
+      "sources": [
+        {
+          "path": "app/budget_limits.py"
+        },
+        {
+          "path": "app/web/demo.js"
+        }
+      ]
+    }
+  ],
+  "transitions": [
+    {
+      "id": "path_0",
+      "from": "draft",
+      "to": "review",
+      "label": "Save rule"
+    },
+    {
+      "id": "path_1",
+      "from": "review",
+      "to": "saved",
+      "label": "Accept values"
+    },
+    {
+      "id": "branch_0",
+      "from": "review",
+      "to": "draft",
+      "label": "Correct and retry"
+    }
+  ]
+}

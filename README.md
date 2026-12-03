@@ -37,12 +37,12 @@ Select **Demo** in the dashboard to explore synthetic accounts and transactions 
 
 The finance assistant is optional. Configure a provider with the variables documented in `.env.example` only if you want to enable it. Assistant requests can use context from your financial records. Proposed changes require confirmation in the interface.
 
-## Feature and state maps
+## Feature map and user flows
 
 | Map | What it shows | Editable source |
 | --- | --- | --- |
 | [Feature map](docs/diagrams/feature-map.html) | Accounts, planning, credit, assets, and the assistant | [Archify JSON](docs/diagrams/feature-map.archify.json) |
-| [State map](docs/diagrams/state-map.html) | How an assistant proposal moves from pending to confirmed or cancelled | [Archify JSON](docs/diagrams/state-map.archify.json) |
+| [User flow guide](docs/flows/README.md) | State charts for common journeys, with data relationships and links to the implementation | Archify JSON in the guide |
 
 Download either HTML file and open it in a browser to explore the interactive diagram.
 
@@ -50,9 +50,11 @@ Download either HTML file and open it in a browser to explore the interactive di
 
 ![Feature map](docs/diagrams/feature-map.svg)
 
-### State map preview
+### Example user flow
 
-![State map](docs/diagrams/state-map.svg)
+![Example user flow](docs/flows/accounts.svg)
+
+[Browse all state charts and data relationships](docs/flows/README.md).
 
 ## Development checks
 

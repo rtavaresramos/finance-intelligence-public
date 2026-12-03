@@ -1,0 +1,103 @@
+{
+  "schema_version": 3,
+  "diagram_type": "lifecycle",
+  "meta": {
+    "title": "Plan and record a recurring movement",
+    "output": "docs/flows/recurring.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/rtavaresramos/finance-intelligence-public.git",
+      "revision": "50bd2d2ebd4882c71b88fcb2ffbf25d4aeef6928"
+    }
+  },
+  "mainPath": [
+    "draft",
+    "scheduled",
+    "review",
+    "recorded"
+  ],
+  "states": [
+    {
+      "id": "draft",
+      "type": "start",
+      "label": "Set recurrence",
+      "sublabel": "Direction, account, and schedule",
+      "sources": [
+        {
+          "path": "app/recurring.py"
+        },
+        {
+          "path": "app/schema.sql"
+        }
+      ]
+    },
+    {
+      "id": "scheduled",
+      "type": "active",
+      "label": "Occurrence scheduled",
+      "sublabel": "Await recording",
+      "sources": [
+        {
+          "path": "app/recurring.py"
+        },
+        {
+          "path": "app/schema.sql"
+        }
+      ]
+    },
+    {
+      "id": "review",
+      "type": "decision",
+      "label": "Review occurrence",
+      "sublabel": "Verify the amount and date",
+      "sources": [
+        {
+          "path": "app/recurring.py"
+        },
+        {
+          "path": "app/schema.sql"
+        }
+      ]
+    },
+    {
+      "id": "recorded",
+      "type": "success",
+      "label": "Occurrence recorded",
+      "sublabel": "Receipt links series to movement",
+      "sources": [
+        {
+          "path": "app/recurring.py"
+        },
+        {
+          "path": "app/schema.sql"
+        }
+      ]
+    }
+  ],
+  "transitions": [
+    {
+      "id": "path_0",
+      "from": "draft",
+      "to": "scheduled",
+      "label": "Save series"
+    },
+    {
+      "id": "path_1",
+      "from": "scheduled",
+      "to": "review",
+      "label": "Record occurrence"
+    },
+    {
+      "id": "path_2",
+      "from": "review",
+      "to": "recorded",
+      "label": "Confirm entry"
+    },
+    {
+      "id": "branch_0",
+      "from": "recorded",
+      "to": "scheduled",
+      "label": "Advance recurring series"
+    }
+  ]
+}

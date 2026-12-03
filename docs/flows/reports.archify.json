@@ -1,0 +1,76 @@
+{
+  "schema_version": 3,
+  "diagram_type": "lifecycle",
+  "meta": {
+    "title": "Review cash flow and calendar",
+    "output": "docs/flows/reports.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/rtavaresramos/finance-intelligence-public.git",
+      "revision": "50bd2d2ebd4882c71b88fcb2ffbf25d4aeef6928"
+    }
+  },
+  "mainPath": [
+    "open",
+    "scope",
+    "review"
+  ],
+  "states": [
+    {
+      "id": "open",
+      "type": "start",
+      "label": "Open report",
+      "sublabel": "Choose cash flow or calendar",
+      "sources": [
+        {
+          "path": "app/web/report-layout.js"
+        },
+        {
+          "path": "app/web/cash-flow-data.js"
+        }
+      ]
+    },
+    {
+      "id": "scope",
+      "type": "active",
+      "label": "Select view",
+      "sublabel": "Period, currency, or report scope",
+      "sources": [
+        {
+          "path": "app/web/report-layout.js"
+        },
+        {
+          "path": "app/web/cash-flow-data.js"
+        }
+      ]
+    },
+    {
+      "id": "review",
+      "type": "success",
+      "label": "Review results",
+      "sublabel": "Inspect actuals and forecasts",
+      "sources": [
+        {
+          "path": "app/web/report-layout.js"
+        },
+        {
+          "path": "app/web/cash-flow-data.js"
+        }
+      ]
+    }
+  ],
+  "transitions": [
+    {
+      "id": "path_0",
+      "from": "open",
+      "to": "scope",
+      "label": "Set filters"
+    },
+    {
+      "id": "path_1",
+      "from": "scope",
+      "to": "review",
+      "label": "Show matching data"
+    }
+  ]
+}

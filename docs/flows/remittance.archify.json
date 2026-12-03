@@ -1,0 +1,76 @@
+{
+  "schema_version": 3,
+  "diagram_type": "lifecycle",
+  "meta": {
+    "title": "Send and receive a remittance",
+    "output": "docs/flows/remittance.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/rtavaresramos/finance-intelligence-public.git",
+      "revision": "50bd2d2ebd4882c71b88fcb2ffbf25d4aeef6928"
+    }
+  },
+  "mainPath": [
+    "draft",
+    "sent",
+    "received"
+  ],
+  "states": [
+    {
+      "id": "draft",
+      "type": "start",
+      "label": "Prepare remittance",
+      "sublabel": "Choose origin and receiving accounts",
+      "sources": [
+        {
+          "path": "app/property_flows.py"
+        },
+        {
+          "path": "app/schema.sql"
+        }
+      ]
+    },
+    {
+      "id": "sent",
+      "type": "active",
+      "label": "Sent",
+      "sublabel": "Outgoing movement linked",
+      "sources": [
+        {
+          "path": "app/property_flows.py"
+        },
+        {
+          "path": "app/schema.sql"
+        }
+      ]
+    },
+    {
+      "id": "received",
+      "type": "success",
+      "label": "Received",
+      "sublabel": "Incoming movement and possible fee linked",
+      "sources": [
+        {
+          "path": "app/property_flows.py"
+        },
+        {
+          "path": "app/schema.sql"
+        }
+      ]
+    }
+  ],
+  "transitions": [
+    {
+      "id": "path_0",
+      "from": "draft",
+      "to": "sent",
+      "label": "Record sending"
+    },
+    {
+      "id": "path_1",
+      "from": "sent",
+      "to": "received",
+      "label": "Record receipt"
+    }
+  ]
+}

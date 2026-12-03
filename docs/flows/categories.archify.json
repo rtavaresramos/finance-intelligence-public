@@ -1,0 +1,128 @@
+{
+  "schema_version": 3,
+  "diagram_type": "lifecycle",
+  "meta": {
+    "title": "Create or maintain a category",
+    "output": "docs/flows/categories.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/rtavaresramos/finance-intelligence-public.git",
+      "revision": "50bd2d2ebd4882c71b88fcb2ffbf25d4aeef6928"
+    }
+  },
+  "mainPath": [
+    "draft",
+    "review",
+    "saved"
+  ],
+  "states": [
+    {
+      "id": "draft",
+      "type": "start",
+      "label": "Enter category",
+      "sublabel": "Choose income or expense and name",
+      "sources": [
+        {
+          "path": "app/category_catalog.py"
+        },
+        {
+          "path": "app/category_routes.py"
+        }
+      ]
+    },
+    {
+      "id": "review",
+      "type": "decision",
+      "label": "Validate",
+      "sublabel": "Normalize name and check uniqueness",
+      "sources": [
+        {
+          "path": "app/category_catalog.py"
+        },
+        {
+          "path": "app/category_routes.py"
+        }
+      ]
+    },
+    {
+      "id": "saved",
+      "type": "success",
+      "label": "Category available",
+      "sublabel": "Use in matching financial records",
+      "sources": [
+        {
+          "path": "app/category_catalog.py"
+        },
+        {
+          "path": "app/category_routes.py"
+        }
+      ]
+    },
+    {
+      "id": "removed",
+      "type": "neutral",
+      "label": "Category removed",
+      "sublabel": "Unused category only",
+      "sources": [
+        {
+          "path": "app/category_catalog.py"
+        },
+        {
+          "path": "app/category_routes.py"
+        }
+      ]
+    },
+    {
+      "id": "archived",
+      "type": "neutral",
+      "label": "Category archived",
+      "sublabel": "Retain linked records",
+      "sources": [
+        {
+          "path": "app/category_catalog.py"
+        },
+        {
+          "path": "app/category_routes.py"
+        }
+      ]
+    }
+  ],
+  "transitions": [
+    {
+      "id": "path_0",
+      "from": "draft",
+      "to": "review",
+      "label": "Save category"
+    },
+    {
+      "id": "path_1",
+      "from": "review",
+      "to": "saved",
+      "label": "Accept values"
+    },
+    {
+      "id": "branch_0",
+      "from": "review",
+      "to": "draft",
+      "label": "Correct and retry"
+    },
+    {
+      "id": "branch_1",
+      "from": "saved",
+      "to": "removed",
+      "label": "Remove if unused"
+    },
+    {
+      "id": "branch_2",
+      "from": "saved",
+      "to": "archived",
+      "label": "Archive category"
+    },
+    {
+      "id": "branch_3",
+      "from": "archived",
+      "to": "saved",
+      "label": "Restore category"
+    }
+  ]
+}

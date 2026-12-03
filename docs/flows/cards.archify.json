@@ -1,0 +1,82 @@
+{
+  "schema_version": 3,
+  "diagram_type": "lifecycle",
+  "meta": {
+    "title": "Register a credit card",
+    "output": "docs/flows/cards.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/rtavaresramos/finance-intelligence-public.git",
+      "revision": "50bd2d2ebd4882c71b88fcb2ffbf25d4aeef6928"
+    }
+  },
+  "mainPath": [
+    "draft",
+    "review",
+    "saved"
+  ],
+  "states": [
+    {
+      "id": "draft",
+      "type": "start",
+      "label": "Enter card",
+      "sublabel": "Select account and billing cycle",
+      "sources": [
+        {
+          "path": "app/cards.py"
+        },
+        {
+          "path": "app/schema.sql"
+        }
+      ]
+    },
+    {
+      "id": "review",
+      "type": "decision",
+      "label": "Validate card",
+      "sublabel": "Check account, dates, and limit",
+      "sources": [
+        {
+          "path": "app/cards.py"
+        },
+        {
+          "path": "app/schema.sql"
+        }
+      ]
+    },
+    {
+      "id": "saved",
+      "type": "success",
+      "label": "Card registered",
+      "sublabel": "Available for card charges",
+      "sources": [
+        {
+          "path": "app/cards.py"
+        },
+        {
+          "path": "app/schema.sql"
+        }
+      ]
+    }
+  ],
+  "transitions": [
+    {
+      "id": "path_0",
+      "from": "draft",
+      "to": "review",
+      "label": "Save card"
+    },
+    {
+      "id": "path_1",
+      "from": "review",
+      "to": "saved",
+      "label": "Accept values"
+    },
+    {
+      "id": "branch_0",
+      "from": "review",
+      "to": "draft",
+      "label": "Correct and retry"
+    }
+  ]
+}

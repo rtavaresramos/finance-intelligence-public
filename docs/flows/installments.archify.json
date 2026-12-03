@@ -1,0 +1,117 @@
+{
+  "schema_version": 3,
+  "diagram_type": "lifecycle",
+  "meta": {
+    "title": "Set up and pay an installment plan",
+    "output": "docs/flows/installments.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/rtavaresramos/finance-intelligence-public.git",
+      "revision": "50bd2d2ebd4882c71b88fcb2ffbf25d4aeef6928"
+    }
+  },
+  "mainPath": [
+    "draft",
+    "scheduled",
+    "review",
+    "paid"
+  ],
+  "states": [
+    {
+      "id": "draft",
+      "type": "start",
+      "label": "Configure plan",
+      "sublabel": "Enter account, total, and count",
+      "sources": [
+        {
+          "path": "app/credit.py"
+        },
+        {
+          "path": "app/schema.sql"
+        }
+      ]
+    },
+    {
+      "id": "scheduled",
+      "type": "active",
+      "label": "Installments scheduled",
+      "sublabel": "Dates and amounts generated",
+      "sources": [
+        {
+          "path": "app/credit.py"
+        },
+        {
+          "path": "app/schema.sql"
+        }
+      ]
+    },
+    {
+      "id": "review",
+      "type": "decision",
+      "label": "Review payment",
+      "sublabel": "Select the installment",
+      "sources": [
+        {
+          "path": "app/credit.py"
+        },
+        {
+          "path": "app/schema.sql"
+        }
+      ]
+    },
+    {
+      "id": "paid",
+      "type": "success",
+      "label": "Payment recorded",
+      "sublabel": "Installment progress updated",
+      "sources": [
+        {
+          "path": "app/credit.py"
+        },
+        {
+          "path": "app/schema.sql"
+        }
+      ]
+    },
+    {
+      "id": "cancelled",
+      "type": "neutral",
+      "label": "Cancelled",
+      "sublabel": "Further plan work stops",
+      "sources": [
+        {
+          "path": "app/credit.py"
+        },
+        {
+          "path": "app/schema.sql"
+        }
+      ]
+    }
+  ],
+  "transitions": [
+    {
+      "id": "path_0",
+      "from": "draft",
+      "to": "scheduled",
+      "label": "Save plan"
+    },
+    {
+      "id": "path_1",
+      "from": "scheduled",
+      "to": "review",
+      "label": "Open payment"
+    },
+    {
+      "id": "path_2",
+      "from": "review",
+      "to": "paid",
+      "label": "Record payment"
+    },
+    {
+      "id": "branch_0",
+      "from": "scheduled",
+      "to": "cancelled",
+      "label": "Cancel plan"
+    }
+  ]
+}

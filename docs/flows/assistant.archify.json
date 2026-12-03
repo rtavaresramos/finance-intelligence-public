@@ -1,0 +1,122 @@
+{
+  "schema_version": 3,
+  "diagram_type": "lifecycle",
+  "meta": {
+    "title": "Review an assistant proposal",
+    "output": "docs/flows/assistant.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/rtavaresramos/finance-intelligence-public.git",
+      "revision": "50bd2d2ebd4882c71b88fcb2ffbf25d4aeef6928"
+    }
+  },
+  "mainPath": [
+    "requested",
+    "pending",
+    "confirmed"
+  ],
+  "states": [
+    {
+      "id": "requested",
+      "type": "start",
+      "label": "Ask for a change",
+      "sublabel": "Assistant prepares a proposal",
+      "sources": [
+        {
+          "path": "app/assistant.py"
+        },
+        {
+          "path": "app/server.py"
+        }
+      ]
+    },
+    {
+      "id": "pending",
+      "type": "waiting",
+      "label": "Pending review",
+      "sublabel": "Inspect proposed record changes",
+      "sources": [
+        {
+          "path": "app/assistant.py"
+        },
+        {
+          "path": "app/server.py"
+        }
+      ]
+    },
+    {
+      "id": "confirmed",
+      "type": "success",
+      "label": "Confirmed",
+      "sublabel": "Server saved the record",
+      "sources": [
+        {
+          "path": "app/assistant.py"
+        },
+        {
+          "path": "app/server.py"
+        }
+      ]
+    },
+    {
+      "id": "cancelled",
+      "type": "neutral",
+      "label": "Cancelled",
+      "sublabel": "Proposal closed",
+      "sources": [
+        {
+          "path": "app/assistant.py"
+        },
+        {
+          "path": "app/server.py"
+        }
+      ]
+    },
+    {
+      "id": "failed",
+      "type": "failure",
+      "label": "Save failed",
+      "sublabel": "Proposal remains pending",
+      "sources": [
+        {
+          "path": "app/assistant.py"
+        },
+        {
+          "path": "app/server.py"
+        }
+      ]
+    }
+  ],
+  "transitions": [
+    {
+      "id": "path_0",
+      "from": "requested",
+      "to": "pending",
+      "label": "Proposal created"
+    },
+    {
+      "id": "path_1",
+      "from": "pending",
+      "to": "confirmed",
+      "label": "Confirm and save"
+    },
+    {
+      "id": "branch_0",
+      "from": "pending",
+      "to": "cancelled",
+      "label": "Cancel proposal"
+    },
+    {
+      "id": "branch_1",
+      "from": "pending",
+      "to": "failed",
+      "label": "Save rejected"
+    },
+    {
+      "id": "branch_2",
+      "from": "failed",
+      "to": "pending",
+      "label": "Return to review"
+    }
+  ]
+}

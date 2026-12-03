@@ -1,0 +1,82 @@
+{
+  "schema_version": 3,
+  "diagram_type": "lifecycle",
+  "meta": {
+    "title": "Create an account",
+    "output": "docs/flows/accounts.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/rtavaresramos/finance-intelligence-public.git",
+      "revision": "50bd2d2ebd4882c71b88fcb2ffbf25d4aeef6928"
+    }
+  },
+  "mainPath": [
+    "draft",
+    "review",
+    "saved"
+  ],
+  "states": [
+    {
+      "id": "draft",
+      "type": "start",
+      "label": "Fill account",
+      "sublabel": "Name, currency, opening balance",
+      "sources": [
+        {
+          "path": "app/finance.py"
+        },
+        {
+          "path": "app/ui-lab/account-editor.tsx"
+        }
+      ]
+    },
+    {
+      "id": "review",
+      "type": "decision",
+      "label": "Validate",
+      "sublabel": "Check balance and reserve flag",
+      "sources": [
+        {
+          "path": "app/finance.py"
+        },
+        {
+          "path": "app/ui-lab/account-editor.tsx"
+        }
+      ]
+    },
+    {
+      "id": "saved",
+      "type": "success",
+      "label": "Account saved",
+      "sublabel": "Available to other flows",
+      "sources": [
+        {
+          "path": "app/finance.py"
+        },
+        {
+          "path": "app/ui-lab/account-editor.tsx"
+        }
+      ]
+    }
+  ],
+  "transitions": [
+    {
+      "id": "path_0",
+      "from": "draft",
+      "to": "review",
+      "label": "Save account"
+    },
+    {
+      "id": "path_1",
+      "from": "review",
+      "to": "saved",
+      "label": "Accept values"
+    },
+    {
+      "id": "branch_0",
+      "from": "review",
+      "to": "draft",
+      "label": "Correct and retry"
+    }
+  ]
+}

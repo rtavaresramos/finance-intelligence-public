@@ -1,0 +1,97 @@
+{
+  "schema_version": 3,
+  "diagram_type": "lifecycle",
+  "meta": {
+    "title": "Track and reconcile a property payment",
+    "output": "docs/flows/property.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/rtavaresramos/finance-intelligence-public.git",
+      "revision": "50bd2d2ebd4882c71b88fcb2ffbf25d4aeef6928"
+    }
+  },
+  "mainPath": [
+    "draft",
+    "due",
+    "review",
+    "linked"
+  ],
+  "states": [
+    {
+      "id": "draft",
+      "type": "start",
+      "label": "Set obligation",
+      "sublabel": "Property, due date, and account",
+      "sources": [
+        {
+          "path": "app/property_flows.py"
+        },
+        {
+          "path": "app/finance.py"
+        }
+      ]
+    },
+    {
+      "id": "due",
+      "type": "active",
+      "label": "Payment due",
+      "sublabel": "Visible in property schedule",
+      "sources": [
+        {
+          "path": "app/property_flows.py"
+        },
+        {
+          "path": "app/finance.py"
+        }
+      ]
+    },
+    {
+      "id": "review",
+      "type": "decision",
+      "label": "Review cash movement",
+      "sublabel": "Choose or record matching entry",
+      "sources": [
+        {
+          "path": "app/property_flows.py"
+        },
+        {
+          "path": "app/finance.py"
+        }
+      ]
+    },
+    {
+      "id": "linked",
+      "type": "success",
+      "label": "Payment linked",
+      "sublabel": "Property and cash views reconcile",
+      "sources": [
+        {
+          "path": "app/property_flows.py"
+        },
+        {
+          "path": "app/finance.py"
+        }
+      ]
+    }
+  ],
+  "transitions": [
+    {
+      "id": "path_0",
+      "from": "draft",
+      "to": "due",
+      "label": "Save schedule"
+    },
+    {
+      "id": "path_1",
+      "from": "due",
+      "to": "review",
+      "label": "Reconcile payment"
+    },
+    {
+      "id": "path_2",
+      "from": "review",
+      "to": "linked",
+      "label": "Save link"
+    }
+  ]
+}

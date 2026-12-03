@@ -1,0 +1,76 @@
+{
+  "schema_version": 3,
+  "diagram_type": "lifecycle",
+  "meta": {
+    "title": "Schedule a recurring card charge",
+    "output": "docs/flows/card-recurring.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/rtavaresramos/finance-intelligence-public.git",
+      "revision": "50bd2d2ebd4882c71b88fcb2ffbf25d4aeef6928"
+    }
+  },
+  "mainPath": [
+    "draft",
+    "scheduled",
+    "charged"
+  ],
+  "states": [
+    {
+      "id": "draft",
+      "type": "start",
+      "label": "Set recurring charge",
+      "sublabel": "Select card, amount, and schedule",
+      "sources": [
+        {
+          "path": "app/cards.py"
+        },
+        {
+          "path": "app/schema.sql"
+        }
+      ]
+    },
+    {
+      "id": "scheduled",
+      "type": "active",
+      "label": "Recurrence saved",
+      "sublabel": "Available for future billing cycles",
+      "sources": [
+        {
+          "path": "app/cards.py"
+        },
+        {
+          "path": "app/schema.sql"
+        }
+      ]
+    },
+    {
+      "id": "charged",
+      "type": "success",
+      "label": "Charge recorded",
+      "sublabel": "Statement includes the occurrence",
+      "sources": [
+        {
+          "path": "app/cards.py"
+        },
+        {
+          "path": "app/schema.sql"
+        }
+      ]
+    }
+  ],
+  "transitions": [
+    {
+      "id": "path_0",
+      "from": "draft",
+      "to": "scheduled",
+      "label": "Save schedule"
+    },
+    {
+      "id": "path_1",
+      "from": "scheduled",
+      "to": "charged",
+      "label": "Record occurrence"
+    }
+  ]
+}

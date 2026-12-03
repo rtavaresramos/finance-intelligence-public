@@ -1,0 +1,82 @@
+{
+  "schema_version": 3,
+  "diagram_type": "lifecycle",
+  "meta": {
+    "title": "Record income, expense, or transfer",
+    "output": "docs/flows/movements.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/rtavaresramos/finance-intelligence-public.git",
+      "revision": "50bd2d2ebd4882c71b88fcb2ffbf25d4aeef6928"
+    }
+  },
+  "mainPath": [
+    "draft",
+    "review",
+    "saved"
+  ],
+  "states": [
+    {
+      "id": "draft",
+      "type": "start",
+      "label": "Enter movement",
+      "sublabel": "Choose kind, date, and amount",
+      "sources": [
+        {
+          "path": "app/finance.py"
+        },
+        {
+          "path": "app/category_catalog.py"
+        }
+      ]
+    },
+    {
+      "id": "review",
+      "type": "decision",
+      "label": "Check references",
+      "sublabel": "Accounts and category rules",
+      "sources": [
+        {
+          "path": "app/finance.py"
+        },
+        {
+          "path": "app/category_catalog.py"
+        }
+      ]
+    },
+    {
+      "id": "saved",
+      "type": "success",
+      "label": "Movement saved",
+      "sublabel": "Balances and reports can reflect it",
+      "sources": [
+        {
+          "path": "app/finance.py"
+        },
+        {
+          "path": "app/category_catalog.py"
+        }
+      ]
+    }
+  ],
+  "transitions": [
+    {
+      "id": "path_0",
+      "from": "draft",
+      "to": "review",
+      "label": "Save movement"
+    },
+    {
+      "id": "path_1",
+      "from": "review",
+      "to": "saved",
+      "label": "Accept values"
+    },
+    {
+      "id": "branch_0",
+      "from": "review",
+      "to": "draft",
+      "label": "Correct and retry"
+    }
+  ]
+}

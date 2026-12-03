@@ -1,0 +1,76 @@
+{
+  "schema_version": 3,
+  "diagram_type": "lifecycle",
+  "meta": {
+    "title": "Inspect the activity log",
+    "output": "docs/flows/activity.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/rtavaresramos/finance-intelligence-public.git",
+      "revision": "50bd2d2ebd4882c71b88fcb2ffbf25d4aeef6928"
+    }
+  },
+  "mainPath": [
+    "open",
+    "browse",
+    "detail"
+  ],
+  "states": [
+    {
+      "id": "open",
+      "type": "start",
+      "label": "Open Activity log",
+      "sublabel": "Load recorded events",
+      "sources": [
+        {
+          "path": "app/finance_audit.py"
+        },
+        {
+          "path": "app/web/index.html"
+        }
+      ]
+    },
+    {
+      "id": "browse",
+      "type": "active",
+      "label": "Browse events",
+      "sublabel": "Find a record change or decision",
+      "sources": [
+        {
+          "path": "app/finance_audit.py"
+        },
+        {
+          "path": "app/web/index.html"
+        }
+      ]
+    },
+    {
+      "id": "detail",
+      "type": "success",
+      "label": "Review event",
+      "sublabel": "Inspect available details",
+      "sources": [
+        {
+          "path": "app/finance_audit.py"
+        },
+        {
+          "path": "app/web/index.html"
+        }
+      ]
+    }
+  ],
+  "transitions": [
+    {
+      "id": "path_0",
+      "from": "open",
+      "to": "browse",
+      "label": "Find relevant entry"
+    },
+    {
+      "id": "path_1",
+      "from": "browse",
+      "to": "detail",
+      "label": "Open event details"
+    }
+  ]
+}

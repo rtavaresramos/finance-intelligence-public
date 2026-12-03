@@ -1,0 +1,103 @@
+{
+  "schema_version": 3,
+  "diagram_type": "lifecycle",
+  "meta": {
+    "title": "Record a charge and pay a statement",
+    "output": "docs/flows/statements.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/rtavaresramos/finance-intelligence-public.git",
+      "revision": "50bd2d2ebd4882c71b88fcb2ffbf25d4aeef6928"
+    }
+  },
+  "mainPath": [
+    "draft",
+    "recorded",
+    "review",
+    "paid"
+  ],
+  "states": [
+    {
+      "id": "draft",
+      "type": "start",
+      "label": "Enter card charge",
+      "sublabel": "Select card and expense category",
+      "sources": [
+        {
+          "path": "app/cards.py"
+        },
+        {
+          "path": "app/schema.sql"
+        }
+      ]
+    },
+    {
+      "id": "recorded",
+      "type": "active",
+      "label": "Charge recorded",
+      "sublabel": "Assigned to a statement",
+      "sources": [
+        {
+          "path": "app/cards.py"
+        },
+        {
+          "path": "app/schema.sql"
+        }
+      ]
+    },
+    {
+      "id": "review",
+      "type": "decision",
+      "label": "Statement confirmed",
+      "sublabel": "Official total and dates recorded",
+      "sources": [
+        {
+          "path": "app/cards.py"
+        },
+        {
+          "path": "app/schema.sql"
+        }
+      ]
+    },
+    {
+      "id": "paid",
+      "type": "success",
+      "label": "Payment linked",
+      "sublabel": "Statement references a movement",
+      "sources": [
+        {
+          "path": "app/cards.py"
+        },
+        {
+          "path": "app/schema.sql"
+        }
+      ]
+    }
+  ],
+  "transitions": [
+    {
+      "id": "path_0",
+      "from": "draft",
+      "to": "recorded",
+      "label": "Save charge"
+    },
+    {
+      "id": "path_1",
+      "from": "recorded",
+      "to": "review",
+      "label": "Confirm statement"
+    },
+    {
+      "id": "path_2",
+      "from": "review",
+      "to": "paid",
+      "label": "Record or link payment"
+    },
+    {
+      "id": "branch_0",
+      "from": "recorded",
+      "to": "paid",
+      "label": "Record or link payment directly"
+    }
+  ]
+}
