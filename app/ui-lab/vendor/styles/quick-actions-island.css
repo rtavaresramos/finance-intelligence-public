@@ -1,0 +1,84 @@
+.ui-quick-actions-island {
+  --island-fill: var(--surface-subtle);
+  --island-border: var(--border);
+  position: fixed;
+  z-index: 40;
+  inset: 50% 0 auto auto;
+  translate: 0 -50%;
+  inline-size: 60px;
+  background: var(--island-fill);
+  border-inline-start: 1px solid var(--island-border);
+}
+
+.ui-quick-actions-island[data-placement="container"] {
+  position: absolute;
+  z-index: 1;
+}
+
+.ui-quick-actions-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+}
+
+.ui-quick-actions-island > svg {
+  position: absolute;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.ui-quick-actions-island > :is([data-side="upper"], [data-side="lower"]) {
+  right: 0;
+  width: 60px;
+  height: 44px;
+}
+
+.ui-quick-actions-island > [data-side="upper"] { bottom: 100%; }
+.ui-quick-actions-island > [data-side="lower"] { top: 100%; }
+.ui-quick-actions-island > :is([data-side="left"], [data-side="right"]) { display: none; }
+
+@media (max-width: 760px), (max-height: 420px) {
+  .ui-quick-actions-island {
+    inset: auto auto 0 50%;
+    translate: -50% 0;
+    inline-size: max-content;
+    max-inline-size: calc(100% - 64px);
+    border: 0;
+    border-block-start: 1px solid var(--island-border);
+  }
+
+  .ui-quick-actions-island[data-placement="viewport"] {
+    bottom: env(safe-area-inset-bottom);
+  }
+
+  .ui-quick-actions-controls {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    min-height: 59px;
+    padding-inline: 8px;
+  }
+
+  .ui-quick-actions-island > :is([data-side="upper"], [data-side="lower"]) { display: none; }
+
+  .ui-quick-actions-island > :is([data-side="left"], [data-side="right"]) {
+    display: block;
+    bottom: 0;
+    width: 32px;
+    height: 60px;
+  }
+
+  .ui-quick-actions-island > [data-side="left"] { right: 100%; }
+  .ui-quick-actions-island > [data-side="right"] { left: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-quick-actions-controls button {
+    transition: none !important;
+    scale: none;
+  }
+
+  .ui-quick-actions-controls button:active { transform: none; }
+}

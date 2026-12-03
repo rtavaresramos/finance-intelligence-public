@@ -1,0 +1,46 @@
+@font-face {
+  font-family: Inter;
+  src: url("/fonts/inter.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("/fonts/space-grotesk.ttf") format("truetype");
+  font-weight: 300 700;
+  font-display: swap;
+}
+:root {
+  color-scheme: dark;
+  --radius: .5rem;
+  --platform-z-popover: 100;
+  --background: oklch(.13 .02 230);
+  --foreground: oklch(.97 .01 180);
+  --card: oklch(.18 .025 225);
+  --surface: oklch(.2 .025 220);
+  --primary: oklch(.82 .16 165);
+  --primary-hover: oklch(.86 .16 165);
+  --primary-foreground: oklch(.13 .02 230);
+  --primary-ink: var(--primary);
+  --ring: var(--primary);
+  --surface-subtle: var(--card);
+  --popover: var(--surface);
+  --popover-foreground: var(--foreground);
+  --secondary: oklch(.24 .03 225);
+  --muted: oklch(.7 .03 200);
+  --platform-color-warning: oklch(0.82 0.15 80);
+  --platform-color-danger: oklch(0.68 0.2 25);
+  --destructive: oklch(.70 .13 25);
+  --income-mint: oklch(.82 .16 165);
+  --expense-coral: #ff7777;
+  --expense-ink: var(--expense-coral);
+  --border: oklch(.28 .03 225);
+  --hairline: rgba(255, 255, 255, .08);
+  --display: "Space Grotesk", system-ui, sans-serif;
+  --sans: "Inter", system-ui, sans-serif;
+}
+:root[data-theme="light"] {
+  --expense-ink: oklch(.53 .135 21);
+  --muted: var(--muted-foreground);
+  --hairline: var(--border-hairline);
+}

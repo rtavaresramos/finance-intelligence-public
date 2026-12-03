@@ -1,0 +1,242 @@
+[data-sonner-toaster] [data-sonner-toast] {
+  background: var(--normal-bg);
+  background-color: var(--normal-bg);
+  border: 1px solid var(--normal-border);
+  color: var(--normal-text);
+  box-shadow: 0 16px 36px -6px rgba(0, 0, 0, 0.65), inset 0 1px 0 0 rgba(255, 255, 255, 0.12) !important;
+  border-radius: 14px !important;
+  padding: 12px 42px 12px 14px !important;
+  gap: 12px !important;
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  transition: opacity var(--motion-duration-normal, 150ms) var(--motion-ease-premium, cubic-bezier(0.16, 1, 0.3, 1)),
+              transform var(--motion-duration-normal, 150ms) var(--motion-ease-premium, cubic-bezier(0.16, 1, 0.3, 1)),
+              box-shadow var(--motion-duration-normal, 150ms) ease !important;
+  will-change: opacity, transform;
+}
+
+[data-sonner-toaster] [data-sonner-toast] [data-content] {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+}
+
+[data-sonner-toaster] [data-sonner-toast] [data-title] {
+  color: oklch(0.98 0.005 225) !important;
+  font-weight: 600 !important;
+  font-size: 0.875rem !important;
+  letter-spacing: -0.01em !important;
+  line-height: 1.35 !important;
+  word-break: break-word !important;
+}
+
+[data-sonner-toaster] [data-sonner-toast] [data-description] {
+  color: oklch(0.82 0.02 225) !important;
+  font-size: 0.8125rem !important;
+  line-height: 1.4 !important;
+  margin-top: 2px !important;
+  word-break: break-word !important;
+}
+
+[data-sonner-toaster] [data-sonner-toast] [data-icon] {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 28px !important;
+  height: 28px !important;
+  border-radius: 8px !important;
+  flex-shrink: 0 !important;
+  margin-right: 4px !important;
+  transition: transform var(--motion-duration-fast, 80ms) var(--motion-ease-premium, cubic-bezier(0.16, 1, 0.3, 1)) !important;
+}
+
+[data-sonner-toaster] [data-sonner-toast] [data-icon] svg {
+  width: 16px !important;
+  height: 16px !important;
+}
+
+[data-sonner-toaster] [data-sonner-toast] [data-close-button] {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  color: rgba(255, 255, 255, 0.7) !important;
+  border-radius: 9999px !important;
+  width: 22px !important;
+  height: 22px !important;
+  top: 12px !important;
+  right: 12px !important;
+  left: unset !important;
+  transform: none !important;
+  z-index: 10 !important;
+  transition: all var(--motion-duration-fast, 80ms) var(--motion-ease-premium, cubic-bezier(0.16, 1, 0.3, 1)) !important;
+}
+
+[data-sonner-toaster] [data-sonner-toast] [data-close-button]:hover {
+  background: rgba(255, 255, 255, 0.2) !important;
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.3) !important;
+}
+
+/* --------------------------------------------------------------------------
+   Estado: Sucesso (Mint Esmeralda)
+   -------------------------------------------------------------------------- */
+
+[data-sonner-toaster] [data-sonner-toast][data-type="success"],
+[data-rich-colors="true"][data-sonner-toast][data-type="success"] {
+  background: linear-gradient(135deg, rgba(6, 38, 26, 0.94) 0%, rgba(3, 20, 14, 0.98) 100%) !important;
+  border: 1px solid rgba(70, 227, 183, 0.45) !important;
+  box-shadow: 0 0 24px -4px rgba(70, 227, 183, 0.3),
+              inset 0 1px 0 0 rgba(70, 227, 183, 0.4),
+              0 16px 36px -6px rgba(0, 0, 0, 0.75) !important;
+}
+
+[data-sonner-toaster] [data-sonner-toast][data-type="success"] [data-title] {
+  color: #f0fdf4 !important;
+}
+
+[data-sonner-toaster] [data-sonner-toast][data-type="success"] [data-description] {
+  color: rgba(187, 247, 208, 0.9) !important;
+}
+
+[data-sonner-toaster] [data-sonner-toast][data-type="success"] [data-icon] {
+  background: rgba(70, 227, 183, 0.16) !important;
+  border: 1px solid rgba(70, 227, 183, 0.35) !important;
+  color: #46e3b7 !important;
+  filter: drop-shadow(0 0 8px rgba(70, 227, 183, 0.5));
+}
+
+[data-sonner-toaster] [data-sonner-toast][data-type="success"] [data-close-button]:hover {
+  border-color: rgba(70, 227, 183, 0.5) !important;
+  color: #46e3b7 !important;
+}
+
+/* --------------------------------------------------------------------------
+   Estado: Erro / Danger (Coral Carmesim Suave)
+   -------------------------------------------------------------------------- */
+
+[data-sonner-toaster] [data-sonner-toast][data-type="error"],
+[data-rich-colors="true"][data-sonner-toast][data-type="error"] {
+  background: linear-gradient(135deg, rgba(46, 16, 20, 0.94) 0%, rgba(26, 9, 12, 0.98) 100%) !important;
+  border: 1px solid rgba(248, 113, 113, 0.45) !important;
+  box-shadow: 0 0 24px -4px rgba(248, 113, 113, 0.3),
+              inset 0 1px 0 0 rgba(248, 113, 113, 0.4),
+              0 16px 36px -6px rgba(0, 0, 0, 0.75) !important;
+}
+
+[data-sonner-toaster] [data-sonner-toast][data-type="error"] [data-title] {
+  color: #fff1f2 !important;
+}
+
+[data-sonner-toaster] [data-sonner-toast][data-type="error"] [data-description] {
+  color: rgba(254, 205, 211, 0.9) !important;
+}
+
+[data-sonner-toaster] [data-sonner-toast][data-type="error"] [data-icon] {
+  background: rgba(248, 113, 113, 0.16) !important;
+  border: 1px solid rgba(248, 113, 113, 0.35) !important;
+  color: #f87171 !important;
+  filter: drop-shadow(0 0 8px rgba(248, 113, 113, 0.5));
+}
+
+[data-sonner-toaster] [data-sonner-toast][data-type="error"] [data-close-button]:hover {
+  border-color: rgba(248, 113, 113, 0.5) !important;
+  color: #f87171 !important;
+}
+
+/* --------------------------------------------------------------------------
+   Estado: Informação (Electric Cyan / Sky)
+   -------------------------------------------------------------------------- */
+
+[data-sonner-toaster] [data-sonner-toast][data-type="info"],
+[data-rich-colors="true"][data-sonner-toast][data-type="info"] {
+  background: linear-gradient(135deg, rgba(8, 32, 52, 0.94) 0%, rgba(4, 16, 28, 0.98) 100%) !important;
+  border: 1px solid rgba(56, 189, 248, 0.45) !important;
+  box-shadow: 0 0 24px -4px rgba(56, 189, 248, 0.3),
+              inset 0 1px 0 0 rgba(56, 189, 248, 0.4),
+              0 16px 36px -6px rgba(0, 0, 0, 0.75) !important;
+}
+
+[data-sonner-toaster] [data-sonner-toast][data-type="info"] [data-title] {
+  color: #f0f9ff !important;
+}
+
+[data-sonner-toaster] [data-sonner-toast][data-type="info"] [data-description] {
+  color: rgba(186, 230, 253, 0.9) !important;
+}
+
+[data-sonner-toaster] [data-sonner-toast][data-type="info"] [data-icon] {
+  background: rgba(56, 189, 248, 0.16) !important;
+  border: 1px solid rgba(56, 189, 248, 0.35) !important;
+  color: #38bdf8 !important;
+  filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.5));
+}
+
+[data-sonner-toaster] [data-sonner-toast][data-type="info"] [data-close-button]:hover {
+  border-color: rgba(56, 189, 248, 0.5) !important;
+  color: #38bdf8 !important;
+}
+
+/* --------------------------------------------------------------------------
+   Estado: Atenção / Warning (Amber Dourado)
+   -------------------------------------------------------------------------- */
+
+[data-sonner-toaster] [data-sonner-toast][data-type="warning"],
+[data-rich-colors="true"][data-sonner-toast][data-type="warning"] {
+  background: linear-gradient(135deg, rgba(42, 28, 6, 0.94) 0%, rgba(24, 16, 4, 0.98) 100%) !important;
+  border: 1px solid rgba(251, 191, 36, 0.45) !important;
+  box-shadow: 0 0 24px -4px rgba(251, 191, 36, 0.3),
+              inset 0 1px 0 0 rgba(251, 191, 36, 0.4),
+              0 16px 36px -6px rgba(0, 0, 0, 0.75) !important;
+}
+
+[data-sonner-toaster] [data-sonner-toast][data-type="warning"] [data-title] {
+  color: #fffbeb !important;
+}
+
+[data-sonner-toaster] [data-sonner-toast][data-type="warning"] [data-description] {
+  color: rgba(253, 230, 138, 0.9) !important;
+}
+
+[data-sonner-toaster] [data-sonner-toast][data-type="warning"] [data-icon] {
+  background: rgba(251, 191, 36, 0.16) !important;
+  border: 1px solid rgba(251, 191, 36, 0.35) !important;
+  color: #fbbf24 !important;
+  filter: drop-shadow(0 0 8px rgba(251, 191, 36, 0.5));
+}
+
+[data-sonner-toaster] [data-sonner-toast][data-type="warning"] [data-close-button]:hover {
+  border-color: rgba(251, 191, 36, 0.5) !important;
+  color: #fbbf24 !important;
+}
+
+/* --------------------------------------------------------------------------
+   Estado: Loading / Promise
+   -------------------------------------------------------------------------- */
+
+[data-sonner-toaster] [data-sonner-toast][data-type="loading"],
+[data-sonner-toaster] [data-sonner-toast][data-promise="true"] {
+  background: linear-gradient(135deg, rgba(12, 30, 38, 0.94) 0%, rgba(6, 16, 22, 0.98) 100%) !important;
+  border: 1px solid rgba(70, 227, 183, 0.4) !important;
+  box-shadow: 0 0 20px -4px rgba(70, 227, 183, 0.25),
+              inset 0 1px 0 0 rgba(70, 227, 183, 0.3),
+              0 16px 36px -6px rgba(0, 0, 0, 0.75) !important;
+}
+
+[data-sonner-toaster] [data-sonner-toast][data-type="loading"] [data-icon] .sonner-loading-bar,
+[data-sonner-toaster] [data-sonner-toast][data-promise="true"] [data-icon] .sonner-loading-bar {
+  background: #46e3b7 !important;
+}
+
+/* --------------------------------------------------------------------------
+   Estado: Default / Neutro
+   -------------------------------------------------------------------------- */
+
+[data-sonner-toaster] [data-sonner-toast][data-type="default"] {
+  background: linear-gradient(135deg, rgba(22, 28, 38, 0.94) 0%, rgba(13, 17, 24, 0.98) 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  box-shadow: 0 0 20px -4px rgba(255, 255, 255, 0.05),
+              inset 0 1px 0 0 rgba(255, 255, 255, 0.15),
+              0 16px 36px -6px rgba(0, 0, 0, 0.75) !important;
+}
+
+[data-sonner-toaster] {
+  z-index: var(--platform-z-toast, 120);
+}

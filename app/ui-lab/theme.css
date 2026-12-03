@@ -1,0 +1,137 @@
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/preflight.css" layer(base);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@import "./vendor/styles/glass-accent-action.css";
+@import "./vendor/styles/light.css";
+@import "./vendor/styles/agent-pointer.css";
+@import "./vendor/styles/quick-actions-island.css";
+@import "./vendor/styles/text-highlight.css";
+@source "./bridge.tsx";
+@source "./loading-skeleton.tsx";
+@source inline("from-secondary/40 via-secondary/80 to-secondary/40 bg-gradient-to-r bg-[length:200%_100%]");
+@source "./navbar-actions.tsx";
+@source inline("text-highlight");
+@source "./period-filter.tsx";
+@source "./credit-agenda.tsx";
+@source "./credit-cards.tsx";
+@source "./card-statements.tsx";
+@source "./credit-editor.tsx";
+@source "./credit-payment.tsx";
+@source "./category-budgets.tsx";
+@source "./category-catalog.tsx";
+@source "./category-card.tsx";
+@source "./category-grid.tsx";
+@source "./category-details-panel.tsx";
+@source "./category-creditor-history.tsx";
+@source "./category-insight.tsx";
+@source "./category-migration.tsx";
+@source "./budget-manager.tsx";
+@source "./income-agenda.tsx";
+@source "./income-form.tsx";
+@source "./audit-log.tsx";
+@source "./audit-exchange.tsx";
+@source "./quick-actions.tsx";
+@source "./quick-add-picker.tsx";
+@source "./assistant-chat.tsx";
+@source "./cash-flow.tsx";
+@source "./editor.tsx";
+@source "./account-editor.tsx";
+@source "./record-dialog.tsx";
+@source "./vendor";
+
+@theme inline {
+  --font-display: var(--display);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-muted: var(--secondary);
+  --color-surface-elevated: var(--surface);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-ink: var(--primary-ink);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-glass-surface-primary: var(--glass-surface-primary);
+  --color-muted-foreground: var(--muted);
+  --color-secondary-foreground: var(--foreground);
+  --color-secondary: var(--secondary);
+  --color-destructive: var(--destructive);
+  --color-ring: var(--ring);
+  --color-border: var(--border);
+  --color-hairline: var(--hairline);
+  --color-hairline-elevated: var(--border-hairline-elevated, rgb(255 255 255 / .14));
+  --shadow-card: var(--surface-shadow-card, 0 18px 44px -22px rgb(0 0 0 / .65));
+  --shadow-soft: 0 20px 60px -20px oklch(0 0 0 / .6);
+}
+
+@utility transition-fast {
+  transition: color 80ms ease-out, background-color 80ms ease-out, border-color 80ms ease-out, opacity 80ms ease-out;
+}
+
+@utility transition-state {
+  transition: color 150ms ease-out, background-color 150ms ease-out, border-color 150ms ease-out, opacity 150ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .transition-fast, .ui-search * { transition: none; }
+}
+
+/* Shimmer from the Personal UI Lab animation styles. */
+@keyframes shimmer {
+  from { background-position: -200% 0; }
+  to { background-position: 200% 0; }
+}
+
+.animate-shimmer {
+  animation: shimmer 2s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-shimmer { animation: none; }
+}
+
+@keyframes category-panel-enter {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+@keyframes category-panel-exit {
+  from { transform: translateX(0); }
+  to { transform: translateX(100%); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .category-detail-panel[data-state="open"] { animation: category-panel-enter 150ms var(--motion-ease-premium, ease-out); }
+  .category-detail-panel[data-state="closed"] { animation: category-panel-exit 150ms var(--motion-ease-premium, ease-in); }
+}
+
+@keyframes accordion-down {
+  from {
+    height: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+  }
+}
+
+@keyframes accordion-up {
+  from {
+    height: var(--radix-accordion-content-height);
+  }
+  to {
+    height: 0;
+  }
+}
+
+@utility animate-accordion-down {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: accordion-down var(--motion-duration-normal, 150ms) var(--motion-ease-premium, cubic-bezier(0.16, 1, 0.3, 1)) forwards;
+  }
+}
+
+@utility animate-accordion-up {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: accordion-up var(--motion-duration-normal, 150ms) var(--motion-ease-premium, cubic-bezier(0.16, 1, 0.3, 1)) forwards;
+  }
+}

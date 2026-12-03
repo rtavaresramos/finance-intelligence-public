@@ -1,0 +1,44 @@
+name: financeiro-starter
+
+services:
+  web:
+    build: ./app
+    environment:
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_BASE_URL: ${OPENAI_BASE_URL:-}
+      FINANCE_ASSISTANT_MODEL: ${FINANCE_ASSISTANT_MODEL:-}
+      FINANCE_ASSISTANT_API_KEY: ${FINANCE_ASSISTANT_API_KEY:-}
+      PGHOST: postgres
+      PGPORT: 5432
+      PGDATABASE: financeiro
+      PGUSER: financeiro
+      PGPASSWORD: ${FINANCEIRO_DB_PASSWORD:?Set FINANCEIRO_DB_PASSWORD in .env}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${FINANCEIRO_WEB_PORT:-8080}:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/data?scope=basic', timeout=3)"]
+      interval: 5s
+      timeout: 4s
+      retries: 12
+
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: financeiro
+      POSTGRES_USER: financeiro
+      POSTGRES_PASSWORD: ${FINANCEIRO_DB_PASSWORD:?Set FINANCEIRO_DB_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:${FINANCEIRO_DB_PORT:-55432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U financeiro -d financeiro"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+volumes:
+  postgres_data:

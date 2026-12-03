@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="See your cash flow, upcoming commitments and financial decisions together in Finance Intelligence.">
+  <meta name="theme-color" content="#04090c">
+  <title>Finance Intelligence</title>
+  <link rel="icon" href="/landing/favicon.png" sizes="32x32">
+  <link rel="stylesheet" href="/ui-lab.css">
+  <link rel="stylesheet" href="/finance-theme.css">
+  <link rel="stylesheet" href="/landing/landing.css">
+  <script type="module" src="/landing-preview.js"></script>
+  <script type="module" src="/landing/landscape.js"></script>
+</head>
+<body id="top">
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="wordmark" href="#top"><span class="brand-dot" aria-hidden="true"></span>Finance Intelligence<span class="brand-period" aria-hidden="true">.</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#preview">Overview</a>
+        <a href="#features">Features</a>
+        <a href="#workspace">Workspace</a>
+      </nav>
+      <a href="/" class="nav-cta">Open app <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <picture class="landscape sky">
+        <source media="(max-width: 760px), (orientation: portrait) and (max-width: 1100px)" srcset="/landing/alpine-valley-mobile.webp">
+        <img src="/landing/alpine-valley.webp" alt="" fetchpriority="high">
+      </picture>
+      <div class="hero-copy">
+        <p class="eyebrow"><span aria-hidden="true"></span> PERSONAL FINANCE WORKSPACE</p>
+        <h1 id="hero-title">See where you stand.<br>Know what’s <em>next.</em></h1>
+        <p>Bring cash flow, upcoming bills and credit together.<br class="desktop-break"> Make your next move with the full picture.</p>
+        <div class="hero-actions">
+          <a class="action action-primary" href="#preview">Explore the dashboard <span aria-hidden="true">↓</span></a>
+          <a class="action action-secondary" href="/?demo=1">Try sample data <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <section id="preview" class="preview" aria-label="Interactive dashboard preview">
+        <div class="preview-top">
+          <span class="wordmark"><span class="brand-dot" aria-hidden="true"></span>Finance Intelligence<span class="brand-period" aria-hidden="true">.</span></span>
+          <span class="sample"><span aria-hidden="true"></span> Sample workspace</span>
+        </div>
+        <div id="preview-root">
+          <div class="preview-fallback">
+            <h2>Cash flow</h2>
+            <dl><div><dt>Net cash flow</dt><dd>€1,420</dd></div><div><dt>Income</dt><dd>€4,700</dd></div><div><dt>Spending</dt><dd>€3,280</dd></div></dl>
+          </div>
+        </div>
+      </section>
+      <picture class="landscape hills">
+        <source media="(max-width: 760px), (orientation: portrait) and (max-width: 1100px)" srcset="/landing/alpine-ridge-mobile.webp">
+        <img src="/landing/alpine-ridge.webp" alt="">
+      </picture>
+      <p class="hero-caption">A live preview with sample data</p>
+    </section>
+
+    <section class="editorial" aria-labelledby="editorial-title">
+      <h2 id="editorial-title">A clearer view of <em>your money.</em></h2>
+      <p>See what came in, what went out and what’s already committed before you decide what comes next.</p>
+    </section>
+
+    <section class="features section-width" id="features" aria-labelledby="features-title">
+      <p class="section-label">THE WORKSPACE</p>
+      <h2 id="features-title">From transactions to decisions.</h2>
+      <div class="feature-grid">
+        <article class="feature-tile">
+          <div class="feature-visual flow-visual" aria-hidden="true">
+            <div class="mini-window"><span>Monthly summary</span><strong>€1,420</strong><div class="mini-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+          </div>
+          <div class="feature-copy"><h3>Follow your cash flow.</h3><p>Review income and spending by period and currency, then see which categories account for the difference.</p></div>
+        </article>
+        <article class="feature-tile">
+          <div class="feature-visual calendar-visual" aria-hidden="true">
+            <div class="mini-window"><span>Financial calendar</span><div class="mini-row"><b>05</b>Rent <small>Upcoming</small></div><div class="mini-row"><b>12</b>Card statement <small>Upcoming</small></div><div class="mini-row"><b>25</b>Salary <small>Expected</small></div></div>
+          </div>
+          <div class="feature-copy"><h3>See commitments ahead.</h3><p>View expected income, upcoming payments and card statements before they affect your balance.</p></div>
+        </article>
+        <article class="feature-tile">
+          <div class="feature-visual assistant-visual" aria-hidden="true">
+            <div class="mini-window"><span>Finance Assistant</span><div class="mini-question">When is my next recurring income expected?</div><div class="mini-response">Salary · 25 November</div></div>
+          </div>
+          <div class="feature-copy"><h3>Ask a follow-up.</h3><p>The finance assistant helps you explore your records and review proposed changes to recurring income before applying them.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="workspace section-width" id="workspace" aria-labelledby="workspace-title">
+      <div>
+        <p class="section-label">BUILT FOR PERSONAL FINANCE</p>
+        <h2 id="workspace-title">Keep the whole month in view.</h2>
+        <p>Track accounts, credit cards and installments in one local workspace. Review each currency separately to see what’s available and what’s due.</p>
+      </div>
+      <ul class="workspace-list">
+        <li><span>Accounts &amp; transactions</span><span aria-hidden="true">↗</span></li>
+        <li><span>Credit cards &amp; installments</span><span aria-hidden="true">↗</span></li>
+        <li><span>Assets &amp; activity history</span><span aria-hidden="true">↗</span></li>
+      </ul>
+    </section>
+
+    <section class="closing" aria-labelledby="closing-title">
+      <div class="closing-copy">
+        <h2 id="closing-title">See what’s ahead.</h2>
+        <p>Open your workspace or explore with sample data.</p>
+        <div class="hero-actions">
+          <a class="action action-primary" href="/">Open the app <span aria-hidden="true">↗</span></a>
+          <a class="action action-secondary" href="/?demo=1">Try sample data <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <footer>
+        <div class="footer-links">
+          <span>Finance Intelligence</span>
+          <a href="#features">Features</a>
+          <a href="#top">Back to top ↑</a>
+        </div>
+        <div class="footer-wordmark" aria-hidden="true">Finance Intelligence<span>.</span></div>
+      </footer>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,84 @@
+:root {
+  --glass-action-foreground: oklch(0.97 0.01 180);
+  --glass-surface-primary: rgba(255, 255, 255, 0.05);
+  --glass-border-specular: rgba(255, 255, 255, 0.16);
+  --glass-highlight: rgba(255, 255, 255, 0.1);
+  --glass-blur: 16px;
+  --glass-duration: 180ms;
+  --glass-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --glass-surface-hover: rgba(255, 255, 255, 0.09);
+  --glass-border-specular-strong: rgba(255, 255, 255, 0.28);
+  --glass-surface-active: rgba(255, 255, 255, 0.14);
+  --glass-duration-press: 90ms;
+  --glass-surface-disabled: rgba(255, 255, 255, 0.02);
+  --glass-action-foreground-muted: oklch(0.82 0.03 200);
+  --glass-focus-ring-offset: 2px;
+  --glass-focus-ring-width: 2px;
+  --glass-focus-ring: oklch(0.82 0.16 165);
+  --glass-action-accent: oklch(0.82 0.16 165);
+}
+
+.glass-action--accent {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  color: var(--glass-action-foreground);
+  background-color: var(--glass-surface-primary);
+  border: 1px solid var(--glass-border-specular);
+  box-shadow: inset 0 1px 0 0 var(--glass-highlight);
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  backdrop-filter: blur(var(--glass-blur));
+  transition:
+    background-color var(--glass-duration) var(--glass-ease),
+    border-color var(--glass-duration) var(--glass-ease),
+    box-shadow var(--glass-duration) var(--glass-ease),
+    transform var(--glass-duration) var(--glass-ease),
+    opacity var(--glass-duration) var(--glass-ease),
+    color var(--glass-duration) var(--glass-ease);
+  transform: translateZ(0);
+  will-change: transform, opacity;
+}
+
+.glass-action--accent:hover:not(:disabled):not([aria-disabled="true"]) {
+  background-color: var(--glass-surface-hover);
+  border-color: var(--glass-border-specular-strong);
+}
+
+.glass-action--accent:active:not(:disabled):not([aria-disabled="true"]) {
+  background-color: var(--glass-surface-active);
+  transform: translateZ(0) scale(0.98);
+  transition-duration: var(--glass-duration-press);
+}
+
+.glass-action--accent:disabled,
+.glass-action--accent[aria-disabled="true"] {
+  background-color: var(--glass-surface-disabled);
+  color: var(--glass-action-foreground-muted);
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.glass-action--accent:focus {
+  outline: none;
+}
+
+.glass-action--accent:focus-visible {
+  outline: none;
+  box-shadow:
+    inset 0 1px 0 0 var(--glass-highlight),
+    0 0 0 var(--glass-focus-ring-offset) var(--background),
+    0 0 0 calc(var(--glass-focus-ring-offset) + var(--glass-focus-ring-width))
+      var(--glass-focus-ring);
+}
+
+.glass-action--accent {
+  color: var(--glass-action-accent);
+  border-color: color-mix(in oklab, var(--glass-action-accent) 45%, transparent);
+}
+
+.glass-action--accent:hover:not(:disabled):not([aria-disabled="true"]) {
+  border-color: color-mix(in oklab, var(--glass-action-accent) 70%, transparent);
+  background-color: color-mix(in oklab, var(--glass-action-accent) 12%, transparent);
+}

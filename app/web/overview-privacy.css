@@ -1,0 +1,60 @@
+/* Leave measured content in the layout. Mask labels are out of flow. */
+body[data-page="painel"][data-hide-overview-values="true"] {
+  :is(.finance-metric > div:nth-child(2), .row .amount, .cash-flow-content, #categories, #activity-content, #evolution-content, .forecast-content) {
+    position: relative;
+  }
+
+  :is(
+    .finance-metric > div:nth-child(2) > *,
+    .finance-metric > div:nth-child(3) > div,
+    .row .amount > span,
+    .cash-flow-content > *,
+    #categories > *,
+    #activity-content > *,
+    #evolution-content > *,
+    .forecast-content > *
+  ) {
+    visibility: hidden;
+  }
+
+  :is(.finance-metric > div:nth-child(2), .row .amount)::after {
+    content: "••••" / "Valor oculto";
+    position: absolute;
+    inset: 0 auto auto 0;
+    font: inherit;
+    line-height: inherit;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .finance-metric > div:nth-child(2)::after {
+    font-family: var(--display);
+    font-size: clamp(17px, 1.75vw, 31px);
+    font-weight: 700;
+  }
+
+  .row .amount::after { inset: 0 0 auto auto; }
+
+  :is(.cash-flow-content, #categories, #activity-content, #evolution-content, .forecast-content)::after {
+    content: "Valores ocultos.";
+    position: absolute;
+    top: 8px;
+    left: 0;
+    color: var(--muted);
+  }
+}
+
+body[data-page="painel"][data-hide-overview-values="true"] .forecast-summary-row dd {
+  visibility: hidden;
+}
+body[data-page="painel"][data-hide-overview-values="true"] .forecast-summary-row dt::after {
+  content: "••••" / "Valor oculto";
+  position: absolute;
+  top: 100%;
+  left: 0;
+  color: var(--muted);
+}
+
+body[data-page="painel"][data-hide-overview-values="true"] .agenda-preview-amount {
+  visibility: hidden;
+}

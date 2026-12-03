@@ -1,0 +1,10 @@
+@utility text-highlight {
+  color: var(--text-highlight-color, var(--primary));
+  background-image: linear-gradient(
+    to bottom,
+    transparent 66%,
+    var(--text-highlight-band, transparent) 66%
+  );
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}

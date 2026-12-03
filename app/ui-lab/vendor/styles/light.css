@@ -1,0 +1,70 @@
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --background: oklch(97.6% 0.006 215);
+  --foreground: oklch(16% 0.022 230);
+  --cream: oklch(94.8% 0.009 218);
+  --card: oklch(99.6% 0.002 215);
+  --card-foreground: oklch(16% 0.022 230);
+  --popover: oklch(100% 0 0);
+  --popover-foreground: oklch(16% 0.022 230);
+  --surface: oklch(100% 0 0);
+  --ink: oklch(16% 0.022 230);
+  --primary: #0066ff;
+  --primary-hover: #0052cc;
+  --primary-foreground: #ffffff;
+  --primary-ink: var(--primary-hover);
+  --brand-mint: #37e4aa;
+  --text-highlight-color: var(--foreground);
+  --text-highlight-band: color-mix(in oklab, var(--primary) 45%, transparent);
+  --secondary: oklch(93.8% 0.011 220);
+  --secondary-foreground: oklch(16% 0.022 230);
+  --muted: oklch(93.8% 0.011 220);
+  --muted-foreground: oklch(46% 0.022 222);
+  --accent: oklch(44% 0.12 165);
+  --accent-foreground: oklch(99% 0.005 180);
+  --destructive: oklch(49% 0.18 25);
+  --destructive-foreground: oklch(99% 0.005 180);
+  --border: oklch(84% 0.014 220);
+  --ring: var(--primary);
+  --surface-subtle: var(--cream);
+  --fg-secondary: var(--muted-foreground);
+  --input: oklch(61% 0.02 220);
+
+  --platform-color-success: oklch(44% 0.13 155);
+  --platform-color-warning: oklch(49% 0.13 72);
+  --platform-color-danger: oklch(49% 0.18 25);
+  --platform-color-info: oklch(46% 0.12 232);
+  --platform-color-focus: var(--ring);
+
+  --glass-surface-primary: rgba(255, 255, 255, 0.74);
+  --glass-surface-hover: rgba(255, 255, 255, 0.92);
+  --glass-surface-active: rgba(233, 239, 242, 0.96);
+  --glass-surface-disabled: rgba(15, 26, 36, 0.04);
+  --glass-surface-fallback: oklch(99.6% 0.002 215);
+  --glass-surface-fallback-hover: oklch(96% 0.008 218);
+  --glass-surface-fallback-active: oklch(93% 0.011 220);
+  --glass-surface-fallback-accent-hover: oklch(93% 0.032 165);
+  --glass-navbar-surface: rgba(244, 247, 248, 0.86);
+  --glass-border-specular: oklch(16% 0.022 230 / 0.12);
+  --glass-border-specular-strong: oklch(16% 0.022 230 / 0.24);
+  --glass-highlight: rgba(255, 255, 255, 0.88);
+  --glass-glow-mint: oklch(44% 0.12 165 / 0.22);
+  --glass-glow-cyan: oklch(50% 0.11 225 / 0.16);
+  --border-hairline: oklch(16% 0.022 230 / 0.10);
+  --border-hairline-elevated: oklch(16% 0.022 230 / 0.21);
+  --glass-focus-ring: var(--ring);
+  --glass-action-foreground: var(--foreground);
+  --glass-action-foreground-muted: var(--muted-foreground);
+  --glass-action-accent: var(--primary-ink);
+  --glass-dock-surface: var(--glass-navbar-surface);
+  --glass-dock-border: var(--glass-border-specular);
+
+  --shadow-soft: 0 16px 40px -18px oklch(16% 0.022 230 / 0.14);
+  --shadow-glow: 0 18px 42px -18px oklch(44% 0.12 165 / 0.22);
+  --platform-shadow-elevated: 0 16px 38px -16px rgba(15, 26, 36, 0.18), 0 2px 6px rgba(15, 26, 36, 0.06);
+  --surface-shadow-card: 0 18px 44px -22px oklch(16% 0.022 230 / 0.22);
+  --glass-navbar-shadow: 0 8px 28px oklch(16% 0.022 230 / 0.09);
+  --glass-glow-border: color-mix(in oklab, var(--primary) 40%, transparent);
+  --glass-glow-shadow: inset 0 1px 0 var(--glass-highlight), var(--platform-shadow-elevated);
+}

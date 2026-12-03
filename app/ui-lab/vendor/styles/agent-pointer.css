@@ -1,0 +1,41 @@
+@media (hover: hover) and (pointer: fine) and (forced-colors: none) {
+  [data-ui-agent-pointer] {
+    --ui-agent-pointer: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2248%22%20height%3D%2248%22%20viewBox%3D%220%200%2048%2048%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3Cfilter%20id%3D%22halo%22%20x%3D%22-100%25%22%20y%3D%22-100%25%22%20width%3D%22300%25%22%20height%3D%22300%25%22%3E%0A%20%20%20%20%20%20%3CfeGaussianBlur%20stdDeviation%3D%224%22%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%20%20%3Cpath%20d%3D%22M15%2013.8%2031.9%2020.2%20Q34%2021%2031.9%2021.7%20L25%2023.7%20Q24.3%2023.9%2024%2024.7%20L21.8%2031.9%20Q21%2034%2020.2%2031.9%20L13.8%2015%20Q13%2012.9%2015%2013.8Z%22%20fill%3D%22oklch%280.82%200.16%20165%29%22%20stroke%3D%22oklch%280.82%200.16%20165%29%22%20stroke-width%3D%227%22%20stroke-linejoin%3D%22round%22%20opacity%3D%22.75%22%20filter%3D%22url%28%23halo%29%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M15%2013.8%2031.9%2020.2%20Q34%2021%2031.9%2021.7%20L25%2023.7%20Q24.3%2023.9%2024%2024.7%20L21.8%2031.9%20Q21%2034%2020.2%2031.9%20L13.8%2015%20Q13%2012.9%2015%2013.8Z%22%20fill%3D%22%23101318%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.75%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%3C%2Fsvg%3E%0A") 13 13;
+    cursor: var(--ui-agent-pointer), auto;
+  }
+
+  :root[data-theme="light"][data-ui-agent-pointer] {
+    --ui-agent-pointer: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2248%22%20height%3D%2248%22%20viewBox%3D%220%200%2048%2048%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3Cfilter%20id%3D%22halo%22%20x%3D%22-100%25%22%20y%3D%22-100%25%22%20width%3D%22300%25%22%20height%3D%22300%25%22%3E%0A%20%20%20%20%20%20%3CfeGaussianBlur%20stdDeviation%3D%224%22%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%20%20%3Cpath%20d%3D%22M15%2013.8%2031.9%2020.2%20Q34%2021%2031.9%2021.7%20L25%2023.7%20Q24.3%2023.9%2024%2024.7%20L21.8%2031.9%20Q21%2034%2020.2%2031.9%20L13.8%2015%20Q13%2012.9%2015%2013.8Z%22%20fill%3D%22%230066ff%22%20stroke%3D%22%230066ff%22%20stroke-width%3D%227%22%20stroke-linejoin%3D%22round%22%20opacity%3D%22.75%22%20filter%3D%22url%28%23halo%29%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M15%2013.8%2031.9%2020.2%20Q34%2021%2031.9%2021.7%20L25%2023.7%20Q24.3%2023.9%2024%2024.7%20L21.8%2031.9%20Q21%2034%2020.2%2031.9%20L13.8%2015%20Q13%2012.9%2015%2013.8Z%22%20fill%3D%22%23101318%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.75%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%3C%2Fsvg%3E%0A") 13 13;
+  }
+
+  [data-ui-agent-pointer] :where(
+    a[href], button, select, summary, label,
+    input:is([type="button"], [type="checkbox"], [type="radio"], [type="reset"], [type="submit"]),
+    [role="button"], [role="tab"], [role="menuitem"], [role="option"], .cursor-pointer
+  ):where(:not(:disabled, [aria-disabled="true"], [data-disabled], [draggable="true"])) {
+    cursor: var(--ui-agent-pointer), pointer;
+  }
+
+  [data-ui-agent-pointer] :where(
+    textarea, input:not([type]), input:is([type="text"], [type="search"], [type="email"], [type="password"], [type="url"], [type="tel"], [type="number"]),
+    [contenteditable]:not([contenteditable="false"])
+  ) {
+    cursor: text;
+  }
+
+  [data-ui-agent-pointer] :where(:disabled, [aria-disabled="true"], [data-disabled]) {
+    cursor: var(--ui-agent-pointer), not-allowed;
+  }
+
+  /* Native disabled controls stay inert while remaining visible to pointer hit testing. */
+  [data-ui-agent-pointer] :where(button, input, select, textarea):disabled {
+    pointer-events: auto;
+  }
+
+  [data-ui-agent-pointer] [data-cursor-blocked] {
+    border-color: transparent !important;
+    box-shadow: none !important;
+    color: #737b85;
+    background-color: var(--card, white) !important;
+  }
+}

@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Personal Finance</title>
+  <script>
+    try {
+      if (localStorage.getItem('personal-ui-theme') === 'light') {
+        document.documentElement.dataset.theme = 'light';
+      }
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="/ui-lab.css">
+  <link rel="stylesheet" href="/finance-theme.css">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/quick-actions.css">
+  <link rel="stylesheet" href="/finance-panels.css">
+  <link rel="stylesheet" href="/credit-cards.css">
+  <link rel="stylesheet" href="/audit.css">
+  <link rel="stylesheet" href="/overview-privacy.css">
+  <link rel="stylesheet" href="/insights.css">
+  <link rel="stylesheet" href="/notifications.css">
+
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <div id="cursor-dot-root"></div>
+  <div id="interface-hint" class="interface-hint" role="tooltip" hidden></div>
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark" data-icon="layers"></span><span>Personal<span class="brand-sub">FINANCE</span></span></div>
+    <nav aria-label="Main navigation">
+      <a href="#painel" data-page="painel" data-subtitle="Track your accounts and cash flow."><span data-icon="grid"></span>Overview</a>
+      <a href="#lancamentos" data-page="lancamentos" data-subtitle="Review recorded income, expenses, and transfers."><span data-icon="list"></span>Transactions</a>
+      <a href="#contas" data-page="contas" data-subtitle="Review your accounts and balances."><span data-icon="wallet"></span>Accounts</a>
+      <a href="#categorias" data-page="categorias" data-subtitle="Manage your expense and income categories."><span data-icon="layers"></span>Categories</a>
+      <a href="#analises" data-page="analises" data-subtitle="Compare income and expenses and see where you spent the most."><span data-icon="chart"></span>Analytics</a>
+      <a href="#compromissos" data-page="compromissos" data-subtitle="Track expected payments and record what you have received."><span data-icon="calendar"></span>Financial calendar</a>
+      <a href="#cartoes" data-page="cartoes" data-subtitle="Track limits, statements, and installment purchases for each card."><span data-icon="credit"></span>Credit cards</a>
+      <a href="#credito" data-page="credito" data-subtitle="Track installment purchases, statements, and loans."><span data-icon="layers"></span>Credit and installments</a>
+      <a href="#patrimonio" data-page="patrimonio" data-subtitle="Review payment history and the property balance as of the statement date."><span data-icon="layers"></span>Assets</a>
+      <a href="#logs" data-page="logs" data-subtitle="Review manual entries and finance assistant decisions."><span data-icon="list"></span>Activity log</a>
+    </nav>
+  </aside>
+  <main>
+    <header class="top">
+      <div class="breadcrumb">Finance <span>/</span> <strong id="crumb"></strong></div>
+      <div id="transaction-search" class="ui-search"></div>
+      <div class="top-controls">
+        <div id="navbar-actions"></div>
+      </div>
+    </header>
+    <div id="banner" class="banner" hidden><span>Explore the dashboard with sample data.</span><div id="exit-demo-action"></div></div>
+    <section class="heading">
+      <div><h1 id="title" class="text-highlight"></h1><p id="subtitle"></p></div>
+    </section>
+    <script>
+      (() => {
+        const links = Array.from(document.querySelectorAll('nav [data-page]'));
+        const selected = links.find((link) => link.hash === location.hash) || links[0];
+        const title = selected.textContent.trim();
+        document.body.dataset.page = selected.dataset.page;
+        selected.setAttribute('aria-current', 'page');
+        document.getElementById('title').textContent = title;
+        document.getElementById('crumb').textContent = title;
+        document.getElementById('subtitle').textContent = selected.dataset.subtitle;
+      })();
+    </script>
+    <div id="status" role="status" class="status"></div>
+    <div id="finance-filters" class="filters"></div>
+    <span id="loading-announcement" class="sr-only" role="status"></span>
+    <div id="page-skeleton" class="loading-skeleton">
+      <div class="panel" aria-hidden="true">
+        <div class="animate-shimmer h-5 w-2/5 max-w-40 rounded-md bg-gradient-to-r from-secondary/40 via-secondary/80 to-secondary/40 bg-[length:200%_100%]"></div>
+        <div class="animate-shimmer mt-4 h-44 w-full rounded-2xl bg-gradient-to-r from-secondary/40 via-secondary/80 to-secondary/40 bg-[length:200%_100%]"></div>
+      </div>
+    </div>
+    <div id="page-content" hidden>
+    <section id="category-catalog" aria-label="Category catalog" hidden></section>
+    <section id="income-agenda" aria-label="Recurring income schedule" hidden></section>
+    <section id="credit-agenda" aria-label="Credit and installments" hidden></section>
+    <section id="audit" aria-label="Activity log" hidden></section>
+    <div id="overview-grid" class="overview-grid">
+      <section id="overview" class="panel dashboard-widget" aria-labelledby="overview-title">
+        <div class="panel-header"><h2 id="overview-title">Period summary</h2></div>
+        <div id="metrics" class="metrics-groups"></div>
+        <section class="forecast-summary" aria-labelledby="forecast-summary-title">
+          <div class="panel-header"><h3 id="forecast-summary-title">Period forecast</h3>
+            <button type="button" id="forecast-chart-link">View chart ↗</button></div>
+          <div id="forecast-summary"></div>
+        </section>
+      </section>
+      <section id="agenda-preview" class="panel dashboard-widget" aria-labelledby="agenda-preview-title" hidden></section>
+      <div class="overview-insights">
+        <div id="analysis-activity-column" class="insights-column">
+          <section id="daily-activity" class="panel dashboard-widget" aria-labelledby="activity-title">
+            <div class="panel-header"><div><h2 id="activity-title">Daily activity</h2><p id="activity-description">Transactions in the selected period</p></div></div>
+            <div id="activity-content"></div>
+          </section>
+        </div>
+        <div id="analysis-category-column" class="insights-column">
+          <section id="breakdown" class="panel dashboard-widget breakdown">
+            <div class="panel-header"><div><h2>Spending by category</h2><p id="breakdown-description">Breakdown for the selected period</p></div><span class="panel-icon" data-icon="pie" tabindex="0" aria-label="Expense breakdown by category" data-hint="Expense breakdown by category"></span></div>
+            <div id="categories"></div>
+          </section>
+          <section id="category-budgets" class="panel dashboard-widget" aria-labelledby="budgets-title"></section>
+        </div>
+      </div>
+    </div>
+    <div id="projection-pair" class="dashboard dashboard-chart-pair" hidden>
+      <section id="month-projection" class="panel dashboard-widget forecast-card" aria-labelledby="month-projection-title" hidden></section>
+      <section id="asset-evolution" class="panel dashboard-widget forecast-card" aria-labelledby="asset-evolution-title" hidden>
+        <div id="asset-chart"></div>
+      </section>
+    </div>
+    <section id="property-card" class="property-card" aria-labelledby="property-title" hidden>
+      <div class="panel-header">
+        <div><h2 id="property-title">Assets</h2><p id="property-subtitle">Property purchase in progress</p></div>
+        <a id="property-details-link" href="#patrimonio">View history <span aria-hidden="true">↗</span></a>
+      </div>
+      <div id="property-progress" class="property-progress" hidden></div>
+      <div id="property-content"></div>
+      <div id="property-tabs" hidden>
+        <div id="property-tab-controls"></div>
+        <div id="property-due-tabpanel" role="tabpanel" aria-labelledby="property-due-tab" tabindex="0"></div>
+        <div id="property-history-tabpanel" role="tabpanel" aria-labelledby="property-history-tab" tabindex="0" hidden></div>
+      </div>
+    </section>
+    <div id="visual-insights" class="dashboard visual-insights dashboard-chart-pair" hidden>
+      <section id="flow" class="panel dashboard-widget" aria-labelledby="flow-title">
+        <div id="cash-flow"></div>
+      </section>
+      <section id="accumulated-result" class="panel dashboard-widget" aria-labelledby="evolution-title">
+        <div class="panel-header"><div><h2 id="evolution-title">Cumulative net income</h2><p>Income minus expenses for the period</p></div></div>
+        <div id="evolution-content"></div>
+      </section>
+    </div>
+    <div id="property-agenda-slot"><section id="property-due-panel" class="panel dashboard-widget" hidden></section></div>
+    <section id="property-accounts" class="panel dashboard-widget" hidden></section>
+    <section id="remittances-panel" class="panel dashboard-widget" hidden></section>
+    <section id="cards-panel" aria-label="Saved cards" hidden></section>
+    <div id="records-pair" class="dashboard">
+      <section id="transactions" class="panel dashboard-widget transactions">
+        <div class="panel-header"><div><h2>Transactions</h2><p id="transaction-count"></p></div><a id="see-all" href="#lancamentos">View all <span aria-hidden="true">↗</span></a></div>
+        <div id="transaction-filters"></div>
+        <div id="movement-skeleton" class="loading-skeleton" hidden></div>
+        <div id="movement-list"></div>
+      </section>
+      <section id="accounts" class="panel dashboard-widget accounts">
+        <div class="panel-header"><div><h2>My accounts</h2><p>Actual balances for the period</p></div></div>
+        <div id="account-list"></div>
+      </section>
+    </div>
+    </div>
+  </main>
+  <div id="notifications-root"></div>
+  <div id="quick-actions-root"></div>
+  <div id="finance-editor-root"></div>
+</body>
+</html>
