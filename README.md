@@ -27,7 +27,13 @@ Set `FINANCEIRO_DB_PASSWORD` in `.env` to a new local password. Then start the a
 docker compose up -d --build --wait
 ```
 
-Open [the local dashboard](http://127.0.0.1:18080). A fresh database starts with no accounts or transactions. Add an account to begin, or select **Demo** to explore the synthetic data. PostgreSQL uses a persistent Docker volume. Use `docker compose down` to stop the app and keep that volume.
+Open [the local dashboard](http://127.0.0.1:18080). A fresh database starts with no accounts or transactions. Add an account to begin. PostgreSQL uses a persistent Docker volume. Use `docker compose down` to stop the app and keep that volume.
+
+## Try the demo
+
+Select **Demo** in the dashboard to explore synthetic accounts and transactions in read-only mode.
+
+## Optional finance assistant
 
 The finance assistant is optional. Configure a provider with the variables documented in `.env.example` only if you want to enable it. Assistant requests can use context from your financial records. Proposed changes require confirmation in the interface.
 
